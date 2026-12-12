@@ -74,7 +74,7 @@ describe("demo catalogue", () => {
   })
 
   it("never emits a raw Private-Use-Area character", () => {
-    const pua = /[-\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]/u
+    const pua = /[\u{E000}-\u{F8FF}\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]/u
     for (const out of [html, renderTerminal(data, colors), renderSwatches(colors)])
       expect(out).not.toMatch(pua)
     expect(read("./catalogue.ts")).not.toMatch(pua)
