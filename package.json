@@ -36,10 +36,12 @@
     "generate": "node scripts/generate.mjs",
     "demo": "node scripts/subset-font.mjs && vite --config vite.demo.config.ts",
     "demo:build": "node scripts/subset-font.mjs && vite build --config vite.demo.config.ts",
-    "demo:preview": "node scripts/subset-font.mjs && vite preview --config vite.demo.config.ts"
+    "demo:preview": "node scripts/subset-font.mjs && vite preview --config vite.demo.config.ts",
+    "demo:screenshots": "npm run demo:build && node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "playwright-core": "1.66.0",
     "subset-font": "2.9.0",
     "tsup": "9.0.0",
     "typescript": "7.0.2",
