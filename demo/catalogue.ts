@@ -103,7 +103,7 @@ const renderVariant = (name: string, variant: Variant, entry?: VariantEntry) => 
     `<span class="glyph glyph--${variant}" role="img" aria-label="${escapeHtml(`${name}, ${variant} variant, ${cps}`)}">${toHtmlRef(entry.codepoints)}</span>`,
     `<span class="cp">${cps}</span>`,
     `<span class="copies">`,
-    copyButton(entry.js, `Copy JavaScript escape for ${name}, ${variant} variant`, "JS"),
+    copyButton(entry.js, `Copy JS escape for ${name}, ${variant} variant`, "JS"),
     copyButton(entry.zsh, `Copy zsh escape for ${name}, ${variant} variant`, "zsh"),
     `</span>`,
     `</div>`,

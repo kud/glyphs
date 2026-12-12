@@ -8,15 +8,17 @@
   --paper: #fff7eb;
   --card: #fffdf8;
   --ink: #392e27;
-  --muted: #7a6a5c;
+  --muted: #6b5b4e;
   --rule: #ecdcc2;
+  /* Boundary of a control (field, segmented switch, button): 3:1 against paper and card. */
+  --control: #9c8a76;
   --tint: #f7e5ca;
   --accent: #b4532a;
   --accent-ink: #ffffff;
   --focus: #2f4fd6;
   --term-bg: #14161c;
   --term-ink: #d7dae0;
-  --term-dim: #6c7180;
+  --term-dim: #8a90a0;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
@@ -31,6 +33,7 @@
     --ink: #f1e6d6;
     --muted: #b3a291;
     --rule: #3a3029;
+    --control: #75675a;
     --tint: #2c241d;
     --accent: #eebb6b;
     --accent-ink: #1b1510;
@@ -45,6 +48,7 @@
   --ink: #f1e6d6;
   --muted: #b3a291;
   --rule: #3a3029;
+  --control: #75675a;
   --tint: #2c241d;
   --accent: #eebb6b;
   --accent-ink: #1b1510;
@@ -172,12 +176,19 @@ button {
 
 .theme-toggle,
 .copy {
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   background: var(--card);
   border-radius: 999px;
 }
 .theme-toggle {
   padding: 4px 14px;
+}
+/* The state shows as a shape, hollow or filled, not only as the inverted fill. */
+.theme-toggle::before {
+  content: "\25CB\00A0";
+}
+.theme-toggle[aria-pressed="true"]::before {
+  content: "\25CF\00A0";
 }
 .theme-toggle[aria-pressed="true"] {
   background: var(--ink);
@@ -193,6 +204,10 @@ button {
 }
 .copy:hover {
   background: var(--tint);
+}
+/* A tick, not only the accent fill, says the copy happened. */
+.copy.is-copied::before {
+  content: "\2713\00A0";
 }
 .copy.is-copied {
   background: var(--accent);
@@ -333,7 +348,7 @@ button {
   width: 100%;
   font: inherit;
   padding: 9px 14px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink);
@@ -344,7 +359,7 @@ button {
 
 .switcher {
   display: inline-flex;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   border-radius: 999px;
   padding: 3px;
   margin: 0;
