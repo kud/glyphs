@@ -163,6 +163,7 @@ the Private-Use-Area glyphs render without a local Nerd Font.
 ```sh
 npm run demo          # dev server with live reload on glyphs.json / colors.json
 npm run demo:build    # static build into demo/dist, served under /projects/glyphs/demo
+npm run demo:screenshots  # rebuild, then regenerate assets/demo-1280.png and demo-400.png (needs Chrome)
 ```
 
 ## Adding a glyph

@@ -62,6 +62,7 @@ npm test           # vitest run
 npm run build      # generate + tsup → dist
 npm run demo       # web catalogue dev server (demo/, rendered from the JSON)
 npm run demo:build # static catalogue → demo/dist (Vercel, /projects/glyphs/demo)
+npm run demo:screenshots # build, then regenerate assets/demo-*.png (Chrome; CHROME_PATH to override)
 ```
 
 The catalogue in `demo/` is rendered from the two JSON sources at build time;
