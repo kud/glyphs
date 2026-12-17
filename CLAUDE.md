@@ -65,5 +65,19 @@ npm run demo:build # static catalogue → demo/dist (Vercel, /projects/glyphs/de
 npm run demo:screenshots # build, then regenerate assets/demo-*.png (Chrome; CHROME_PATH to override)
 ```
 
+## Done means `scripts/check.sh` passes
+
+`sh scripts/check.sh` runs what must pass before a PR: generated files in
+sync with the JSON sources (`generate.mjs --check`), typecheck, tests. It
+installs dependencies only when `node_modules` is missing; build and demo stay
+in CI.
+
+In cloud sessions only, a Stop hook (`.claude/settings.json` →
+`.claude/hooks/on-stop.sh`) runs it each time Claude wants to stop and sends
+it back while it fails, giving up after three tries. Outside the cloud
+(`CLAUDE_CODE_REMOTE` unset) the hook does nothing, because hooks run outside
+the sandbox. Don't edit the hook or check.sh to get past a failure; say
+what's blocking instead.
+
 The catalogue in `demo/` is rendered from the two JSON sources at build time;
 it carries characters only as numeric references built from the hex.
