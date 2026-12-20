@@ -16,9 +16,6 @@ const camel = (k: string) =>
   k.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
 const upper = (k: string) => k.toUpperCase().replace(/-/g, "_")
 
-// Selin's ruling: muted is ANSI bright-black, never a grey hex. These tokens
-// deliberately carry no truecolour layer so they follow the terminal palette.
-const FLOOR_ONLY = new Set(["muted"])
 
 describe("generated files", () => {
   it("match their sources (no drift)", () => {
@@ -86,8 +83,7 @@ describe("colour tokens", () => {
       expect(Number.isInteger(value.ansi256)).toBe(true)
       expect(value.ansi256).toBeGreaterThanOrEqual(0)
       expect(value.ansi256).toBeLessThanOrEqual(255)
-      if (FLOOR_ONLY.has(name)) expect(value.hex).toBeNull()
-      else expect(value.hex).toMatch(/^#[0-9A-F]{6}$/)
+      expect(value.hex).toMatch(/^#[0-9A-F]{6}$/)
     }
   })
 
@@ -100,7 +96,14 @@ describe("colour tokens", () => {
     expect(colors.info.ansi16).toBe(6) // cyan
     expect(colors.group.ansi16).toBe(5) // magenta
     expect(colors.muted.ansi16).toBe(8) // bright black
-    expect(colors.muted.ansi256).toBe(8) // same palette slot, never a fixed grey
+  })
+
+  it("keep the neutrals on the fixed grey ramp, three distinct steps", () => {
+    // The CLI design system v0.4.0: palette index 8 is repainted by themes,
+    // so the 256-colour greys are fixed, each at least 4.5:1 on a dark ground.
+    expect(colors.secondary.ansi256).toBe(250)
+    expect(colors.muted.ansi256).toBe(247)
+    expect(colors.dim.ansi256).toBe(245)
   })
 })
 

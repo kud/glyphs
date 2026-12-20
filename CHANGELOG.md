@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 
 ### Highlights
 
+- The neutral colour tokens now reach WCAG AA contrast (4.5:1) on a dark terminal, after the CLI design system v0.4.0: `secondary` 250 `#BCBCBC`, `muted` 247 `#9E9E9E` (it was palette index 8 with no hex, which themes repaint) and `dim` 245 `#8A8A8A`.
+
 - Added a web catalogue of every glyph, generated from `glyphs.json` and `colors.json`: each variant rendered side by side with its codepoints and one-click JS and zsh escapes, a variant switcher, search, and a terminal preview of the state colours. Run it with `npm run demo`; hosted at [kud.io/projects/glyphs/demo](https://kud.io/projects/glyphs/demo).
 
 ### Breaking
