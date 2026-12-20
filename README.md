@@ -101,7 +101,9 @@ identical.
 `ansi256` (the 256-colour fallback) and `hex` (an optional dark-truecolour
 layer). Using `hex` is the consumer's decision, taken only when the terminal
 has truecolour _and_ a known dark background; that logic does not live here.
-`muted` deliberately has no `hex`: it is always the terminal's bright black.
+The three neutrals (`secondary`, `muted`, `dim`) are fixed greys from the
+256-colour ramp, each at least 4.5:1 on a dark ground, after the
+[CLI design system](https://github.com/kud/cli-design-system) v0.4.0.
 
 | Token       | ansi16             | ansi256 | hex       |
 | ----------- | ------------------ | ------- | --------- |
@@ -111,9 +113,9 @@ has truecolour _and_ a known dark background; that logic does not live here.
 | `error`     | 1 red              | 203     | `#FF5364` |
 | `info`      | 6 cyan             | 117     | `#89DDFF` |
 | `group`     | 5 magenta          | 176     | `#C792EA` |
-| `muted`     | 8 bright black     | 8       | —         |
-| `secondary` | 7 white            | 246     | `#999999` |
-| `dim`       | 8 bright black     | 241     | `#5C5E73` |
+| `muted`     | 8 bright black     | 247     | `#9E9E9E` |
+| `secondary` | 7 white            | 250     | `#BCBCBC` |
+| `dim`       | 8 bright black     | 245     | `#8A8A8A` |
 | `track`     | 8 bright black     | 236     | `#2B323D` |
 | `link`      | 4 blue             | 111     | `#82AAFF` |
 | `added`     | 2 green            | 78      | `#4ADE80` |
